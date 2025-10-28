@@ -1,3 +1,4 @@
+import { MarsGrid } from "./MarsGrid";
 export type Direction = "N" | "E" | "S" | "W";
 
 export class Robot {
@@ -15,7 +16,7 @@ export class Robot {
 
   turnLeft() {
     const idx = Robot.order.indexOf(this.direction);
-    const next = (idx + 3) % 4; 
+    const next = (idx + 3) % 4;
     this.direction = Robot.order[next];
   }
 
@@ -23,5 +24,12 @@ export class Robot {
     const idx = Robot.order.indexOf(this.direction);
     const next = (idx + 1) % 4;
     this.direction = Robot.order[next];
+  }
+
+  forward(grid: MarsGrid) {
+    if (this.direction === "N") this.y += 1;
+    else if (this.direction === "S") this.y -= 1;
+    else if (this.direction === "E") this.x += 1;
+    else if (this.direction === "W") this.x -= 1;
   }
 }
