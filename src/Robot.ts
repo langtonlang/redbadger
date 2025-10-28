@@ -15,7 +15,7 @@ export class Robot {
 
   turnLeft() {
     const idx = Robot.order.indexOf(this.direction);
-    const next = (idx + 3) % 4; // left is -1
+    const next = (idx + 3) % 4; 
     this.direction = Robot.order[next];
   }
 
