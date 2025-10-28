@@ -18,8 +18,17 @@ export class Robot {
     this.scents = scents;
   }
 
-  turnLeft() {  }
-  turnRight() {  }
+  turnLeft() {
+    const idx = Robot.order.indexOf(this.direction);
+    const next = (idx + 3) % 4;
+    this.direction = Robot.order[next];
+  }
+
+turnRight() {
+    const idx = Robot.order.indexOf(this.direction);
+    const next = (idx + 1) % 4;
+    this.direction = Robot.order[next];
+  }
 
   forward(grid: MarsGrid) {
     if (this.isLost) return;
